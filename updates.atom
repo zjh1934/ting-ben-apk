@@ -4,21 +4,18 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-03T18:51:43Z</updated>
+  <updated>2026-12-04T02:17:08Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.72</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.72</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.72"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19460800" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.72.apk"/>
-    <updated>2026-12-03T18:51:43Z</updated>
-    <summary>听本 v1.1.72 · 安装包 tingben-v1.1.72.apk · 19460800 字节。</summary>
-    <content type="text">和 1.1.71 是同一套功能（私有诊断日志仓 / 手动上传日志 / 剪贴板朗读球），这一版只做发版收尾：
-- **1.1.71 的 Release 资产已经发出，但下载器看不到**：CI 最后一步「同步 APK 到公开直链」用的还是仓库里 11 月存的那把旧令牌，旧令牌被删后那一步 401 失败，订阅源停在 1.1.70。Release 本身不受影响（用的是 GitHub 自动令牌）。
-- **CI 里的令牌换成当前有效的那把**：不用重新生成、不用去仓库设置里改；下轮发版不会再撞同一个坑。
-- **按「防同名 tag 覆盖资产」的规矩递增到 1.1.72 完整重发**：R137 不允许同名 tag 重跑，所以没放宽判据，也没让你手动去重跑流水线。
-- **真编译打回的两处已修**：悬浮球的 `LinearInterpolator` 包名写错、日志上传模块的可见性暴露了 internal 类型；`r420` 加两条防回潮判据（24/24 反向全拦）。
-- **补上下文铁律六处同源落盘**：做重要决策前自己查项目文件 / 对话原话 / GitHub 线上 / 代码真值源，不拿一次失败当事实。
-**明确没做**：没有新增用户功能，没有改悬浮球 / 日志上传的任何业务行为，没有放宽任何旧判据。</content>
+    <title>听本 v1.1.73</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.73</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.73"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19462121" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.73.apk"/>
+    <updated>2026-12-04T02:17:08Z</updated>
+    <summary>听本 v1.1.73 · 安装包 tingben-v1.1.73.apk · 19462121 字节。</summary>
+    <content type="text">用户口径：日志**不是自动上传，是手动上传**；还要能传「图片加注文字注释」。这轮把这条补齐，并把仓里早就预登记、但正文没跟上的图片规则收口。
+- **关于页「上传诊断日志」多了编辑区**：点「添加图片」从系统相册选图（最多 3 张），每张图下面一个输入框写一句注释；带图时要勾一次「已确认截图内不含密钥 / 手机号 / 内网路径」。**选图、写注释、勾选都只是上传前的本地状态，不发任何网络请求**；唯一发起点还是「上传诊断日志」那颗按钮。
+- **手动性写进代码闸门**：一次点击 = 一个 `action_id` = 一次上传事务；非用户点击的调用栈在第一行被 `LOG_UPLOAD_GATE` 挡回。没有网络恢复自动发起、没有队列重放、没有崩溃补传、没有选图回调里顺手传。会话单 `trigger` 仍是 `user_manual`。
+- **图片与注释怎么进仓**：图片压到长边 1080 / 600 KB 内、转 JPEG、按 `shot01.jpg`…`shot03.jpg` 放进会话目录的 `attachments/`；注释只写在 `_session.json` 的 `attachments[].caption`（≤120 字），不另落文件。顺序是「文本日志 → 逐张图 → `_session.json` 最后 → 成功后才覆盖 manifest」，**全部本地压好才发第一个</content>
   </entry>
 </feed>
