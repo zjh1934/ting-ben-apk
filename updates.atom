@@ -4,18 +4,19 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-04T03:17:47Z</updated>
+  <updated>2026-12-04T03:58:07Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.74</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.74</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.74"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19479437" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.74.apk"/>
-    <updated>2026-12-04T03:17:47Z</updated>
-    <summary>听本 v1.1.74 · 安装包 tingben-v1.1.74.apk · 19479437 字节。</summary>
-    <content type="text">1.1.73 已发出后，按补上下文铁律查一手发现 `zjh1934/diagnostic-vault` 已被更新到 **v1.2**（层见侧同步）：附图不设张数、单次会话 16 MiB、单图目标 320 KB、注释 200 字、`img_{nn}_{sha8}.jpg`、`schema_version=3`、根目录固定 `main.log / device.json / _session.json`。没有拿本地旧副本覆盖远端，直接按远端权威重做，递增一版完整发出。
-- **不设固定张数上限**：按 16 MiB 会话预算装图；装不下的图、读不出的图、注释超 200 字或命中凭证黑名单的图，**原样留在 App 列表里并给红字提示**，机主再点一次接着传，每次仍是一个完整会话目录、一个新的 `action_id`。绝不静默丢图。
-- **图片参数对齐 registry**：长边 1080、JPEG q82 起、目标 320 KB；压不到目标也收最终那份，但必须 ≤2 MiB；EXIF/GPS 随重编码丢掉；文件名 `img_01_&lt;sha8&gt;.jpg` 顺排，完整 SHA-256 / sha8 都进会话单。
-- **注释与勾选**：每张图 ≤200 字注释，只进 `_session.json.attachments[].caption`；过同源凭证黑名单但不套长中文行丢弃；图片内文字</content>
+    <title>听本 v1.1.75</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.75</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.75"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19480677" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.75.apk"/>
+    <updated>2026-12-04T03:58:07Z</updated>
+    <summary>听本 v1.1.75 · 安装包 tingben-v1.1.75.apk · 19480677 字节。</summary>
+    <content type="text">看板 Step 5 一直挂着这条欠账：长文本切成几十块，中途被取消、被杀、单块合成失败时，旧逻辑要么整段重做、要么悄悄少几块，没有任何记录。这轮补完，研究员审过设计后按项目真值收窄了一层。
+- **断点按一次点击驱动，不做自动续跑**：点球时按「正文 SHA-256 前 8 位 + 切块版本 + 块数」找同文本的未完成任务档案，复用同一个任务键，只补缺失块；没有就新建时间有序 + 随机后缀的键。**绝不在启动时扫描续跑、不排队重放、不后台重传**——一次点击仍等于一次事务。
+- **同 id 一份 `.parts.json` 档案**：只记非正文事实（任务键 / 文本哈希 / 切块版本 / 块数 / 状态 / 每块状态与字节 / 死信索引与短码）。幂等跳过要三条件同时成立：档案该块 `DONE` + wav 真实在且 &gt;44 字节 + 文本哈希与切块版本核对一致；任一条不符就删旧块重做，不让残文件被固化成好块。
+- **单块最多 3 次尝试**：参数非法、引擎没装载、整本制作占着、文本太长这类硬错直接死信，不白占锁；其余失败在**释放 `OWNER_CLIP` 锁之后**才退避 300/600ms 再重拿，让路方能插队，R405 语义一字不动。让路 / 拿锁超时只留 `PENDING`，不算失败、不写死信。
+- **死信绝不假装完整**：死信块删残 wav、记 `DEAD` 与短码</content>
   </entry>
 </feed>
