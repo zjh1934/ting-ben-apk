@@ -4,19 +4,19 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-04T03:58:07Z</updated>
+  <updated>2026-12-04T06:54:28Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.75</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.75</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.75"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19480677" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.75.apk"/>
-    <updated>2026-12-04T03:58:07Z</updated>
-    <summary>听本 v1.1.75 · 安装包 tingben-v1.1.75.apk · 19480677 字节。</summary>
-    <content type="text">看板 Step 5 一直挂着这条欠账：长文本切成几十块，中途被取消、被杀、单块合成失败时，旧逻辑要么整段重做、要么悄悄少几块，没有任何记录。这轮补完，研究员审过设计后按项目真值收窄了一层。
-- **断点按一次点击驱动，不做自动续跑**：点球时按「正文 SHA-256 前 8 位 + 切块版本 + 块数」找同文本的未完成任务档案，复用同一个任务键，只补缺失块；没有就新建时间有序 + 随机后缀的键。**绝不在启动时扫描续跑、不排队重放、不后台重传**——一次点击仍等于一次事务。
-- **同 id 一份 `.parts.json` 档案**：只记非正文事实（任务键 / 文本哈希 / 切块版本 / 块数 / 状态 / 每块状态与字节 / 死信索引与短码）。幂等跳过要三条件同时成立：档案该块 `DONE` + wav 真实在且 &gt;44 字节 + 文本哈希与切块版本核对一致；任一条不符就删旧块重做，不让残文件被固化成好块。
-- **单块最多 3 次尝试**：参数非法、引擎没装载、整本制作占着、文本太长这类硬错直接死信，不白占锁；其余失败在**释放 `OWNER_CLIP` 锁之后**才退避 300/600ms 再重拿，让路方能插队，R405 语义一字不动。让路 / 拿锁超时只留 `PENDING`，不算失败、不写死信。
-- **死信绝不假装完整**：死信块删残 wav、记 `DEAD` 与短码</content>
+    <title>听本 v1.1.76</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.76</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.76"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19498272" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.76.apk"/>
+    <updated>2026-12-04T06:54:28Z</updated>
+    <summary>听本 v1.1.76 · 安装包 tingben-v1.1.76.apk · 19498272 字节。</summary>
+    <content type="text">之前那一版「可以带图片并给每张图写一句注释」只做到数据链路：选完图列表里是一排 `图 1 / 图 2` 加输入框，**看不到图本身**，看上去就像功能没做上去。这轮按用户点名，借鉴层见 AnatomyForge 的 `DiagnosticScreen`（网页读不进去时按单文件读最新实现），把编辑态补齐。
+- **一排一张图**：左边 64dp 缩略图带序号，右边输入框写「这张图想说什么」（≤200 字），右下角 × 去掉；加一张就往下续一排，注释随各自的图进 `_session.json` 的 `attachments[].caption`。
+- **选完图同帧长出占位块**：逐张在回调里本地压成 256 长边的小 JPEG（零网络、不进上传会话、不改 1080/q82/320KB 的上传口径），出来原地换缩略图；读不出来的那排留红字「这张读不出来，可去掉换一张，文字日志照传」，绝不静默丢图。顶部反馈卡显示「正在处理 N/M 张」与「放好了 N 张，每张右边都能写一句话」。
+- **选图避开层见 0.9.11 踩过的坑**：改用系统 Photo Picker **默认构造**（不塞 `maxItems`，塞超大数会抛 `IllegalArgumentException` 闪退），拉不起来兜底文件选择器；零读图权限、零新依赖。
+- **旋转 / 切主题不丢**：图与注释用 `reme</content>
   </entry>
 </feed>
