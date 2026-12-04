@@ -4,18 +4,18 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-04T02:17:08Z</updated>
+  <updated>2026-12-04T03:17:47Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.73</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.73</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.73"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19462121" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.73.apk"/>
-    <updated>2026-12-04T02:17:08Z</updated>
-    <summary>听本 v1.1.73 · 安装包 tingben-v1.1.73.apk · 19462121 字节。</summary>
-    <content type="text">用户口径：日志**不是自动上传，是手动上传**；还要能传「图片加注文字注释」。这轮把这条补齐，并把仓里早就预登记、但正文没跟上的图片规则收口。
-- **关于页「上传诊断日志」多了编辑区**：点「添加图片」从系统相册选图（最多 3 张），每张图下面一个输入框写一句注释；带图时要勾一次「已确认截图内不含密钥 / 手机号 / 内网路径」。**选图、写注释、勾选都只是上传前的本地状态，不发任何网络请求**；唯一发起点还是「上传诊断日志」那颗按钮。
-- **手动性写进代码闸门**：一次点击 = 一个 `action_id` = 一次上传事务；非用户点击的调用栈在第一行被 `LOG_UPLOAD_GATE` 挡回。没有网络恢复自动发起、没有队列重放、没有崩溃补传、没有选图回调里顺手传。会话单 `trigger` 仍是 `user_manual`。
-- **图片与注释怎么进仓**：图片压到长边 1080 / 600 KB 内、转 JPEG、按 `shot01.jpg`…`shot03.jpg` 放进会话目录的 `attachments/`；注释只写在 `_session.json` 的 `attachments[].caption`（≤120 字），不另落文件。顺序是「文本日志 → 逐张图 → `_session.json` 最后 → 成功后才覆盖 manifest」，**全部本地压好才发第一个</content>
+    <title>听本 v1.1.74</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.74</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.74"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19479437" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.74.apk"/>
+    <updated>2026-12-04T03:17:47Z</updated>
+    <summary>听本 v1.1.74 · 安装包 tingben-v1.1.74.apk · 19479437 字节。</summary>
+    <content type="text">1.1.73 已发出后，按补上下文铁律查一手发现 `zjh1934/diagnostic-vault` 已被更新到 **v1.2**（层见侧同步）：附图不设张数、单次会话 16 MiB、单图目标 320 KB、注释 200 字、`img_{nn}_{sha8}.jpg`、`schema_version=3`、根目录固定 `main.log / device.json / _session.json`。没有拿本地旧副本覆盖远端，直接按远端权威重做，递增一版完整发出。
+- **不设固定张数上限**：按 16 MiB 会话预算装图；装不下的图、读不出的图、注释超 200 字或命中凭证黑名单的图，**原样留在 App 列表里并给红字提示**，机主再点一次接着传，每次仍是一个完整会话目录、一个新的 `action_id`。绝不静默丢图。
+- **图片参数对齐 registry**：长边 1080、JPEG q82 起、目标 320 KB；压不到目标也收最终那份，但必须 ≤2 MiB；EXIF/GPS 随重编码丢掉；文件名 `img_01_&lt;sha8&gt;.jpg` 顺排，完整 SHA-256 / sha8 都进会话单。
+- **注释与勾选**：每张图 ≤200 字注释，只进 `_session.json.attachments[].caption`；过同源凭证黑名单但不套长中文行丢弃；图片内文字</content>
   </entry>
 </feed>
