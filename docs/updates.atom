@@ -4,20 +4,21 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-04T09:19:29Z</updated>
+  <updated>2026-12-05T07:03:07Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.77</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.77</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.77"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19515415" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.77.apk"/>
-    <updated>2026-12-04T09:19:29Z</updated>
-    <summary>听本 v1.1.77 · 安装包 tingben-v1.1.77.apk · 19515415 字节。</summary>
-    <content type="text">之前关于页那块「发版说明」按版本倒序记「哪一版改了什么」，那是更新记录、不是日志；维护项目时想查报错、看 App 运行得怎么样，翻它没用。这轮把「日志」这个词还给运行时诊断。
-- **关于页新增「运行日志」一级卡片**：直接读本机 `EventLog` 的事件流，三种看法随手切——「最近事件」看时间线、「只看报错」只留 ERROR / WARN / CRASH、「运行快照」看这一刻的制作 / 队列 / 播放 / 模型 / 书架 / 成品 / 剩余空间。点「复制诊断摘要」一键贴给维护者，不用 adb、不用联网。
-- **日志流里补 `RUNTIME_STATE`**：以前运行快照只在导出时现算，事件流里看不到报错之前软件处于什么状态，只能拿离散事件反推。现在查看日志时写一条脱敏状态（会话、版本、制作进度、队列、播放、模型数、书架、成品、空间），报错前后能对上。
-- **版本流水账改名「更新记录」降到页尾**：随包 `changelog.txt` 与离线可读能力一条不破，但不再占「日志」的名；弹窗改叫「历史更新记录」。
-- **守恒**：日志引擎原有 24 小时保留、SESSION_START 会话边界、崩溃栈、进程退出原因、脱敏导出一条没削；书名 / 正文 / 音色 / 请求正文 / Token 仍零落盘；零出站白名单不动。
-**守门**：新增 `r427_verify.py`（17</content>
+    <title>听本 v1.1.78</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.78</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.78"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19516256" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.78.apk"/>
+    <updated>2026-12-05T07:03:07Z</updated>
+    <summary>听本 v1.1.78 · 安装包 tingben-v1.1.78.apk · 19516256 字节。</summary>
+    <content type="text">之前一本书点「停止」再「继续」，合成常会出问题；书籍目录页的进度、章行状态、网格头文案也各说各话。这轮把这两块的真值收成一条链，顺带把攒了七批的维护改动一起发出。
+- **暂停后继续不再丢进度**：停止、段失败、空间用完、出错、收尾这些出口以前各建一份状态，把逐章进度表清空、把已做好的段数倒退回本轮循环号。现在八处出口同源，进度与逐章表都从同一份运行态取，开局就显示真实断点。
+- **点过的「停止」不会被偷偷跑起来**：主动停止后异常路径不再把任务改写成「意外中断」，冷启动不会当崩溃自动续跑；停止先落盘再同步内存，进程恰好在中间被杀也不会把档案留在「制作中」。
+- **目录页旋屏 / 深色 / 大字不再清空设定**：勾选模式、勾选集合、展开章、就地菜单、导出菜单、拼章锁、重新分章弹窗共九个交互态跨配置变更存活；磁盘读出来的快照仍按书重建，不拿旧书数据充数。
+- **章行与格子不再打架**：章音频已拼好、中间小块按设置删过时，网格头不再显示成「还差一段没做」，补一句「章音频已拼好，缺的是留档小块」；断点态的按钮与章行也改成同一份判定，冷启恢复时不再一个说「继续制作」、一个说「等待中」。
+- **顺带**：设置页按任务分成四组、抽屉分「书架 / 全局」两段、页面同步加了离线校验，中继模拟器与 Kotlin 同构，几处守门欠账清掉。
+**守门**：新增 `r432` / `r433` /</content>
   </entry>
 </feed>
