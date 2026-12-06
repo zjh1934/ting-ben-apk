@@ -4,17 +4,18 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-05T18:49:52Z</updated>
+  <updated>2026-12-06T15:29:26Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.81</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.81</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.81"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19535831" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.81.apk"/>
-    <updated>2026-12-05T18:49:52Z</updated>
-    <summary>听本 v1.1.81 · 安装包 tingben-v1.1.81.apk · 19535831 字节。</summary>
-    <content type="text">这轮是照着 01:34 那两张目录页截图和一句「跳章制作太难受，必须解决掉」改的。截图把老毛病拍实了：第 5 章 61/82 段停住、收尾条还挂着「61 段就绪」，第 6 章 0/33 段、第一个格子在转圈。之前几轮一直等一份带「拼了几块 / 计划几块」的日志才敢动主循环，这轮不再等——改成开跑时软件自己用磁盘真值核对，不靠猜、也不靠你再贴一次日志。
-- **跳章的根子修掉了**：以前只要某一章有过章音频，哪怕那份章音频只拼了一部分，整章剩下的段都会被「章音频已覆盖」跳过，`chapterSealed` 也把这一章当成做完了，进度表钉在 100%，制作就跑去下一章。现在开跑时逐章核对：有元数据的看「拼入块数 &lt; 计划块数」；老记录没元数据的，只看「这一章还留着部分音频小块、又缺了一些段」才认半成品，**完整章删光小块、按设置保留全部小块、拼章中途被强杀留下整章小块这三种都不会被误判**，不会把已经做好的章整章重做。认出来的半成品章，缺的段照常合成，已有小块的段仍跳过，补齐后重新拼成完整章并写回正确的块数。
-- **进度回到真值，转圈回到真正在做的章**：半成品章不再被钉成 100%，开局进度会按真实已完成段数算（缺的段确实没做，这不是倒退），目录页转圈回到那一章，补完一段涨一段。R441 的「正在核对断点 / 从第几段接着做」、R440 的章音频覆盖诊断、R443 的逐章判定日志都</content>
+    <title>听本 v1.1.82</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.82</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.82"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19536802" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.82.apk"/>
+    <updated>2026-12-06T15:29:26Z</updated>
+    <summary>听本 v1.1.82 · 安装包 tingben-v1.1.82.apk · 19536802 字节。</summary>
+    <content type="text">你指出得对：**一个共用底座 + 三个模式主文件 = 四个模型文件**，软件里能一次拿去下载的链接却只有三条。这版把四条配齐、核对好，并给了一个能一次全贴进下载器的按钮。
+- **四条链接核对过了**：上游仓库 `Serveurperso/Qwen3-TTS-GGUF` 的文件列表里，四个 Q8_0 文件都在（底座 291 MB、base 2.08 GB、customvoice 2.04 GB、voicedesign 2.04 GB）；底座文件页的 LFS 校验值与随包契约逐字一致，另两个模式也各有独立文件页。国内走 `hf-mirror.com`、备用走 `huggingface.co`，`resolve/main/&lt;文件名&gt;` 路径原样保留，这是镜像站官方给的规则。**老实说**：这边网络出口访问这两个域名被拦、镜像站也不让抓取，所以核对的是文件名、上游仓库和镜像规则，**没在服务器侧实测直链返回 200**，能不能下以真机为准。
+- **不再漏成三条**：四条地址改成由软件内同一份清单生成——底座常量 + 三个模式枚举，不另写四份常量，以后加模式也会自动跟着多一条。国内四条与备用四条的完整地址都和随包 `contracts/model-manifest.json` 逐字对拍，改错一个域名就会被守门拦下。
+- **一键复制四个（回车隔开）**：模型页新增「4 个模型文件 · 一</content>
   </entry>
 </feed>
