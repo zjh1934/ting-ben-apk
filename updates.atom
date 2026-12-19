@@ -4,20 +4,21 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-19T16:08:26Z</updated>
+  <updated>2026-12-19T19:17:05Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.87</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.87</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.87"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19558891" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.87.apk"/>
-    <updated>2026-12-19T16:08:26Z</updated>
-    <summary>听本 v1.1.87 · 安装包 tingben-v1.1.87.apk · 19558891 字节。</summary>
-    <content type="text">12-19 23:32:56 的诊断摘要里三次 Java 崩溃，全是同一个 ForegroundServiceDidNotStartInTimeException。日志时序两轮完全一致：叫起制作服务 → 12 毫秒后检查拦下（「先在调音台导入一小段参考音频，再合成」）→ 服务收尾里撤销服务 → 54 毫秒后服务才真正起来、又立刻销毁 → 崩。
-根子在顺序：软件先把前台服务叫起来，配置检查却放在随后启动的制作协程里。用户在参考音频模式下没导入参考音频，检查瞬间拦下，服务还没来得及进前台就被撤销，Android 12 及以上直接判异常。这台机器是 Android 17，一次点「继续制作」就崩一次，崩完重启又弹续跑询问，形成循环。
-这版改两处，都只动顺序：
-检查挪前：配置检查（当前模式该有的文件与参考音频、本地引擎可用性）改到叫起服务之前，统一走一条早退路径，同源保留进度真值、暂停队列、把任务落在「没开始」；不再起服务、不再启动协程。制作协程里保留同一份检查作二次守卫，防启动后配置被改动。原先「服务起不来」那条路径也并入这条早退路径，少一份各写各的收尾。
-收尾加保险：服务收尾时先看它有没有真的进过前台；还没进就不主动撤销，让服务起来、进完前台后自行结束，另记一行早退日志。这样即便别的路径出现「刚叫起就收尾」，也不会再发生撤销早于进前台。
-已做好的段、断点、队列暂停、缺参考音频时的提示，以</content>
+    <title>听本 v1.1.88</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.88</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.88"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19560003" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.88.apk"/>
+    <updated>2026-12-19T19:17:05Z</updated>
+    <summary>听本 v1.1.88 · 安装包 tingben-v1.1.88.apk · 19560003 字节。</summary>
+    <content type="text">12-20 的诊断日志和两张截图把这条链摆得很清楚：01:05 对某个音频小块再点了一次重做，之后一个多小时里软件再没碰过这个块，段号从 99 一路涨到 136，直接做进第 152 章；而第 151 章界面始终写着「还有 1 段待重做，先重做完再拼」，拼接并转码的按钮一直是灰的。
+根子在一道防抖：软件记得「本次运行内这个段已经重做过，别反复重试免得进度钉住」，但它按段号一直记着不放。用户对一个本轮已经重做过、主循环已经越过的段重新点重做时，新标记被这道记录当成旧账一起挡掉；标记永远消费不掉，而拼章的判断只认标记、不认这道记录，于是这一章永远排在「等重做完再拼」的队列里，主循环却不受任何阻挡，继续往后做。日志里除了那句界面提示，什么痕迹都没有。
+这版改四处，都只动「新标记能不能覆盖这道防抖」：
+新标记有代数：用户每点一次重做，给这批段记一个递增的代数和段号清单；清理标记时不动代数。
+只放行新点的段：主循环每段收尾发现代数变了，只把这批新段的段号从防抖记录里移出，记一行 SEG_REDO_REVIVED。失败段重做失败后仍被记回防抖，不会每段收尾都重试它。
+孤儿标记照旧只清不重做：本轮已经拼好的章里若还留着标记，直接清掉，不留「这一章还有重做没消化」的假象。
+卡住留痕：标记还在却挑不动时，按首行 + 每 12 次汇总的节流口径记 SEG_REDO_STUCK 并带上待办段号，不再出现「</content>
   </entry>
 </feed>
