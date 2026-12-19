@@ -4,19 +4,20 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-12T16:18:02Z</updated>
+  <updated>2026-12-19T16:08:26Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.86</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.86</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.86"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19557943" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.86.apk"/>
-    <updated>2026-12-12T16:18:02Z</updated>
-    <summary>听本 v1.1.86 · 安装包 tingben-v1.1.86.apk · 19557943 字节。</summary>
-    <content type="text">这一版不动 App 功能，只把项目文件与 Github 页面收拾干净。先把「不用改」的证据摆出来：线上 main 与本地 12 份项目文件逐字一致、页面同步三处 0 差异、Pages 构建状态正常、上一版安装包与订阅源都指向 1.1.85 且字节相同。顺着盘点查到三处真缺口，当轮修掉：
-认知索引落后 14 个自检脚本：索引里的守门条目停在 r417，而 r431 到 r449 共 14 个每轮都在跑的自检脚本一条没登记。这类缺口不会自己报错，属于维护轮该补的账：补齐 14 条索引 + 本轮新增一条，共 15 条，历史条目一条没删，配额与判据一个没放宽。
-订阅源的「本版更新」显示成一堆符号：订阅源里那段说明是纯文本，却直接拿了更新记录里的 Markdown 原文，星号、反引号、列表符都留在里面，订阅阅读器里很难读。现在发布脚本先把标题符 / 列表符 / 粗体 / 反引号 / 链接括号洗掉再转义；文案内容、取前 10 行与长度上限、订阅源结构、安装包附件一点没变。
-Release 页标题层级压平：发版说明模板写「### 本版更新」，更新记录本版段自带「### R449 …」，两个平级标题叠在一起。模板升一级，小节自然挂在下面；升级说明、下载地址三条直链没动。
-守门：新增 r450_verify.py，把「Markdown 清洗」和「索引守门编号对账」做成纯内存复刻 + 30 组反向注入</content>
+    <title>听本 v1.1.87</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.87</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.87"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19558891" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.87.apk"/>
+    <updated>2026-12-19T16:08:26Z</updated>
+    <summary>听本 v1.1.87 · 安装包 tingben-v1.1.87.apk · 19558891 字节。</summary>
+    <content type="text">12-19 23:32:56 的诊断摘要里三次 Java 崩溃，全是同一个 ForegroundServiceDidNotStartInTimeException。日志时序两轮完全一致：叫起制作服务 → 12 毫秒后检查拦下（「先在调音台导入一小段参考音频，再合成」）→ 服务收尾里撤销服务 → 54 毫秒后服务才真正起来、又立刻销毁 → 崩。
+根子在顺序：软件先把前台服务叫起来，配置检查却放在随后启动的制作协程里。用户在参考音频模式下没导入参考音频，检查瞬间拦下，服务还没来得及进前台就被撤销，Android 12 及以上直接判异常。这台机器是 Android 17，一次点「继续制作」就崩一次，崩完重启又弹续跑询问，形成循环。
+这版改两处，都只动顺序：
+检查挪前：配置检查（当前模式该有的文件与参考音频、本地引擎可用性）改到叫起服务之前，统一走一条早退路径，同源保留进度真值、暂停队列、把任务落在「没开始」；不再起服务、不再启动协程。制作协程里保留同一份检查作二次守卫，防启动后配置被改动。原先「服务起不来」那条路径也并入这条早退路径，少一份各写各的收尾。
+收尾加保险：服务收尾时先看它有没有真的进过前台；还没进就不主动撤销，让服务起来、进完前台后自行结束，另记一行早退日志。这样即便别的路径出现「刚叫起就收尾」，也不会再发生撤销早于进前台。
+已做好的段、断点、队列暂停、缺参考音频时的提示，以</content>
   </entry>
 </feed>
