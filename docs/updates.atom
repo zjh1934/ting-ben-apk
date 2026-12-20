@@ -4,21 +4,17 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-19T19:17:05Z</updated>
+  <updated>2026-12-20T02:07:58Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.88</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.88</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.88"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19560003" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.88.apk"/>
-    <updated>2026-12-19T19:17:05Z</updated>
-    <summary>听本 v1.1.88 · 安装包 tingben-v1.1.88.apk · 19560003 字节。</summary>
-    <content type="text">12-20 的诊断日志和两张截图把这条链摆得很清楚：01:05 对某个音频小块再点了一次重做，之后一个多小时里软件再没碰过这个块，段号从 99 一路涨到 136，直接做进第 152 章；而第 151 章界面始终写着「还有 1 段待重做，先重做完再拼」，拼接并转码的按钮一直是灰的。
-根子在一道防抖：软件记得「本次运行内这个段已经重做过，别反复重试免得进度钉住」，但它按段号一直记着不放。用户对一个本轮已经重做过、主循环已经越过的段重新点重做时，新标记被这道记录当成旧账一起挡掉；标记永远消费不掉，而拼章的判断只认标记、不认这道记录，于是这一章永远排在「等重做完再拼」的队列里，主循环却不受任何阻挡，继续往后做。日志里除了那句界面提示，什么痕迹都没有。
-这版改四处，都只动「新标记能不能覆盖这道防抖」：
-新标记有代数：用户每点一次重做，给这批段记一个递增的代数和段号清单；清理标记时不动代数。
-只放行新点的段：主循环每段收尾发现代数变了，只把这批新段的段号从防抖记录里移出，记一行 SEG_REDO_REVIVED。失败段重做失败后仍被记回防抖，不会每段收尾都重试它。
-孤儿标记照旧只清不重做：本轮已经拼好的章里若还留着标记，直接清掉，不留「这一章还有重做没消化」的假象。
-卡住留痕：标记还在却挑不动时，按首行 + 每 12 次汇总的节流口径记 SEG_REDO_STUCK 并带上待办段号，不再出现「</content>
+    <title>听本 v1.1.89</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.89</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.89"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19561487" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.89.apk"/>
+    <updated>2026-12-20T02:07:58Z</updated>
+    <summary>听本 v1.1.89 · 安装包 tingben-v1.1.89.apk · 19561487 字节。</summary>
+    <content type="text">12-20 的诊断日志和 09:46 截图把这条链摆得很清楚：00:46 用户保存过一次调音台，00:48 点继续，软件正常开了一套新音色，一路做到 214/1960；06:07 装上 1.1.88 后自动把第 151 章拼成章音频。09:40 用户只是再点一次「继续」，某个音色参数却在没动调音台的情况下抖回了旧值，软件判成「切回以前用过的音色」，把根目录 47 个刚做好的散段删掉、只搬回旧套的 23 份；进度当场从 214 掉到 94、首段退回 94，09:46 截图里第 153 章 0/52 从第 1 格重新转圈。
+根子在两处：一是换套判定只比对参数指纹，不认「用户有没有真的改过音色」，参数自己抖一下就会被当成换音色；二是「切回用过的设置」这条分支还留着早期语义——先把当前成果删光，再把旧套搬回来，早期的复制留档改造没覆盖到它。日志里那行 seed=214 扫盘=93 差=121 就是 121 段成果蒸发的证据。
+这条链的连带后果也一并认下：成果被删后软件从第 94 段按每段约 2~3 分钟全速重算 121 段，手机持续发烫、目录里的小块格子一直转圈、进度爬得极慢，看起来就像「后台在跑但界面不推进」。所以这版除了堵住源头，还加了一条 RESUME_REGRESSION 告警与通知文案「比上次少 N 段，这段会按序重算」，真再倒退也能立刻说清原因。格子的转圈判定、心跳频率、推理节</content>
   </entry>
 </feed>
