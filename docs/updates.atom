@@ -4,21 +4,19 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-20T07:26:08Z</updated>
+  <updated>2026-12-20T07:52:36Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.90</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.90</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.90"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19562329" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.90.apk"/>
-    <updated>2026-12-20T07:26:08Z</updated>
-    <summary>听本 v1.1.90 · 安装包 tingben-v1.1.90.apk · 19562329 字节。</summary>
-    <content type="text">12-20 14:56 的日志和 14:57 截图把两件事说清了：1.1.89 的根修生效了——14:46:44 点继续，RESUME_TARGET seed=96 扫盘=96 差=0，没有再删任何成果；主循环也一直在跑，14:46:55 段 97、14:50:01 段 98、14:52:23 段 99、14:55:30 段 100，每 2~3 分钟一段，手机发烫就是引擎在算。
-但界面在骗人：顶部写「正在制作第 153 章」，153 章「0 / 52 · 正在往下做」，第 1 格一直转圈，十多分钟纹丝不动。实际上主循环在补第 151 章的第 97~100 段——因为「当前制作章」是按「哪章进度还没满」算的，151/152 已被章音频判满，就算到了 153；顶部标题、网格头的「正在往下做」、格子转圈全挂在这一个值上，跟真正动手的段完全脱节。这是早先只加只读日志、没动判定链留下的欠账，被「补历史散段」放大成「盯着错误的格子干等」。
-这版改三处：
-落一份真值：进度状态里记下主循环真正动手的段号，只在真正合成前更新，不改进度数字、不多发一条通知。
-界面统一读它：当前制作章按段号反查所属章，转圈落在真值段，顶部直接写「第 N 段」，查不到才回原来的兜底。
-其余一概不动：推理节奏、2s 心跳、拼章与转码、归档还原、上一版的删段护栏，全不碰。
-如实说：09:40 那次删段留下的 121 段仍要按</content>
+    <title>听本 v1.1.91</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.91</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.91"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19563172" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.91.apk"/>
+    <updated>2026-12-20T07:52:36Z</updated>
+    <summary>听本 v1.1.91 · 安装包 tingben-v1.1.91.apk · 19563172 字节。</summary>
+    <content type="text">12-20 15:29 的截图先把上一版验收了：顶部写「正在制作第 151 章 · 已做 100/1960 段 · 第 101 段」，下面摊开的正是 151 章的 47 个格子（1~30 已生成、31~47 待生成），章号和段号已经归位，不再钉在 153 章。手机还在算、发烫，是补历史散段的体力活。
+这轮改法换成「先把链读通，再决定动哪」：
+读通的坐标链：Workbench.segments() 里 SegRow.index 来自分段表的 seg（整本连续、0 起），Producer.markBusy(i) 的 i 来自同一份段落列表；目录页显示的 1、2、3 只是 chapterBase 做的章内换算。liveChapter 反查、segBusyIndex 落点、ChapterSegGrid 的 sg.index == busyIndex 三者同坐标系，链是自洽的。
+所以只手写补两处只读日志：主循环在段号真变化时才写锚点帧并记 SEG_ANCHOR（与每段本来就有的 TTS_INPUT 同频，不额外刷屏）；界面侧在 liveChapter 定义之后记 SEG_ANCHOR_TRACE，把真值段、界面制作章、旧判定章摆同一行。下一份诊断不用再靠人眼拼两份日志的时间线。
+盘清后刻意不动：makingChapter 本体、segBusyIndex 判定链、CHAPTER_MAKING_</content>
   </entry>
 </feed>
