@@ -4,18 +4,17 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-23T00:58:38Z</updated>
+  <updated>2026-12-23T02:03:43Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.95</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.95</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.95"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19567419" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.95.apk"/>
-    <updated>2026-12-23T00:58:38Z</updated>
-    <summary>听本 v1.1.95 · 安装包 tingben-v1.1.95.apk · 19567419 字节。</summary>
-    <content type="text">按 12-23 07:55 诊断日志（版本 1.1.93）逐行对码。日志时间线实证：07:30:25 UI SEG_REDO n=1 running=true 标记 seg:11（全书段 12）→ 07:30:27 RESUME_TARGET seed=12 扫盘=12 差=0 首段=13 · 实起段=12 重做待办=1 → 07:30:28.255 SEG_REDO_STUCK at=1 pending=seg:11（误报）→ 07:30:28.276 SEG_ANCHOR 段 12 → 07:30:28.280 TTS_INPUT 段 12 src=redo → 07:39:32 才到段 13，重做跑了 9 分钟。其间通知钉在「已续上 12/1960 段，从第 13 段接着做」、done 不涨，用户 07:23 起反复 SEG_TAP 找格子、两次开调音台、MIXER_COMMIT stampChanged=false。
-根因是调度与展示分家，不是某一句文案：
-1. 段收尾插队 nextRedo 只认 j &lt;= i（已越过的段）。标记段在主循环前方时只能等主循环逐段走过去，中间每段 2~3 分钟，几十格就是一小时以上——正是「点了重做还是往前冲」。R452 修的是「标记被 handledRedo 永久抑制」，没修这个。
-2. SEG_REDO_STUCK 只看 nextRedo</content>
+    <title>听本 v1.1.96</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.96</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.96"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19568669" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.96.apk"/>
+    <updated>2026-12-23T02:03:43Z</updated>
+    <summary>听本 v1.1.96 · 安装包 tingben-v1.1.96.apk · 19568669 字节。</summary>
+    <content type="text">用户接着 1.1.95 真机提两条，逐条对码精密推演。
+① 后台调度交替：「选中多个音频小块点重做，它是往后面推一个小块，再回去重做一个小块，再往后推一个小块，再回去重做一个小块；多选了重做的小块应该按序、优先把这些小块做完，再回去往前推」。读 Producer.kt 段收尾：R459 把 nextRedo 改成「同章内最早的标记段无论前后」，但仍是 if (nextRedo != null) 只做一个，做完 emit 回主阶段、控制权交还主循环；主循环前进一格、下一段收尾再挑下一个，于是新段与重做段严格交替，N 个标记穿插 N 个新段（每段 2~3 分钟）。R297 当年禁的是「一段收尾里整批同步跑完、进度钉住、通知不刷、唤醒锁 30 分钟不 touch」；R459 之后每段都有独立阶段帧 / 锚点 / touch / 完成节点，连续跑不会再变成卡死。改成批：段边界起 while，每轮重新读 SegPlan.pending 挑同章最早的可做标记，一段一段按段号顺序做完，中途不交还主循环；批完（或失败打断）才统一切回主阶段一次。批内每段都 markBusy / emit / ProduceService.touch / SEG_REDO_DONE，通知带「还剩 N 个待重做」，失败即收批（R266 抑制不动）。
+② 前端全部转圈：「点了重做的小块变黄是对的，但它没在做就不需要再转圈</content>
   </entry>
 </feed>
