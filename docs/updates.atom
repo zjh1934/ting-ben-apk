@@ -4,24 +4,18 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-21T09:45:28Z</updated>
+  <updated>2026-12-23T00:58:38Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>听本 v1.1.94</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.94</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.94"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19565996" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.94.apk"/>
-    <updated>2026-12-21T09:45:28Z</updated>
-    <summary>听本 v1.1.94 · 安装包 tingben-v1.1.94.apk · 19565996 字节。</summary>
-    <content type="text">用户给了一批写代码 / Agent / 安卓后台 / 脚本开发的工程黑话，要求「优化工程」。按诊断清单处理，不写成科普：盘完发现项目有 193 个 verify 脚本、315 条 CI 命令，每轮 CI 顺序跑完只回答「当下绿」，没有「上一版绿的样子」可对拍——这正是连着三轮「越改越多」的制度缺口，老功能被改坏只能等真机发现（12-20 三轮界面层打转，制作侧 covered 真值分家没有任何守门拦下）。
-新增 scripts/regression_gate.py，把那组黑话对应到真实工程动作：
-回归测试 → --run 本地全量实跑旧流程；--check 对拍基线
-快照 → .aoci/regression_baseline.json 存 309 条旧守门与输出指纹
-看门狗 → 单条命令 180s 超时即判红，不许一条卡死拖住整轮
-熔断 → 连续 3 次失败停止继续轰炸，不把 315 条全染成噪声
-降级 → 6 条需联网/密钥项标 SKIP，不阻断主干
-制品 → build-report/regression.md 随 CI 已有 artifact 通道上传
-金丝雀 / RC → rc 与 main 跑同一份清单对拍，发版前先过这道闸
-命令清单从 ci.yml 正则抽取，单一真值，不另维护清单。--check 只做毫秒级清单对拍：基线里的旧守门必须在 CI 原样还在、脚本文件也必</content>
+    <title>听本 v1.1.95</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v1.1.95</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v1.1.95"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19567419" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/tingben-v1.1.95.apk"/>
+    <updated>2026-12-23T00:58:38Z</updated>
+    <summary>听本 v1.1.95 · 安装包 tingben-v1.1.95.apk · 19567419 字节。</summary>
+    <content type="text">按 12-23 07:55 诊断日志（版本 1.1.93）逐行对码。日志时间线实证：07:30:25 UI SEG_REDO n=1 running=true 标记 seg:11（全书段 12）→ 07:30:27 RESUME_TARGET seed=12 扫盘=12 差=0 首段=13 · 实起段=12 重做待办=1 → 07:30:28.255 SEG_REDO_STUCK at=1 pending=seg:11（误报）→ 07:30:28.276 SEG_ANCHOR 段 12 → 07:30:28.280 TTS_INPUT 段 12 src=redo → 07:39:32 才到段 13，重做跑了 9 分钟。其间通知钉在「已续上 12/1960 段，从第 13 段接着做」、done 不涨，用户 07:23 起反复 SEG_TAP 找格子、两次开调音台、MIXER_COMMIT stampChanged=false。
+根因是调度与展示分家，不是某一句文案：
+1. 段收尾插队 nextRedo 只认 j &lt;= i（已越过的段）。标记段在主循环前方时只能等主循环逐段走过去，中间每段 2~3 分钟，几十格就是一小时以上——正是「点了重做还是往前冲」。R452 修的是「标记被 handledRedo 永久抑制」，没修这个。
+2. SEG_REDO_STUCK 只看 nextRedo</content>
   </entry>
 </feed>
