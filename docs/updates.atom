@@ -4,23 +4,16 @@
   <id>https://github.com/zjh1934/tingben/releases</id>
   <link rel="self" type="application/atom+xml" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/updates.atom"/>
   <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases"/>
-  <updated>2026-12-26T09:14:51Z</updated>
+  <updated>2026-12-26T15:14:29Z</updated>
   <subtitle>每条更新都带可直接下载的 APK 附件（enclosure），下载器按此取包；文件名含软件名与版本号。</subtitle>
   <entry>
-    <title>书声 v2.0.0</title>
-    <id>https://github.com/zjh1934/tingben/releases/tag/v2.0.0</id>
-    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v2.0.0"/>
-    <link rel="enclosure" type="application/vnd.android.package-archive" length="19369126" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/shusheng-v2.0.0.apk"/>
-    <updated>2026-12-26T09:14:51Z</updated>
-    <summary>书声 v2.0.0 · 安装包 shusheng-v2.0.0.apk · 19369126 字节。</summary>
-    <content type="text">软件改名「书声」，换了新的桌面图标（支持系统主题图标）、通知图标和一整套线性图标。
-首页重做：大输入框、一个主按钮、最近合成列表；正在做和没做完的书直接在首页接着做、停下或移出。
-任务页撤掉，功能并进首页和目录页。
-书架：每本书有封面色和进度说明，空书架告诉你下一步。
-目录页重做：顶部是这本书的卡片（开始制作 / 接着听），点章节看原文，点章号勾选。
-「制作设置」单独页撤掉，整本书的操作收进目录页右上角菜单。
-多选可以一次导出多章音频，多选栏图标下加了文字。
-阅读页、设置页、模型页、调音台、关于页重新整理，术语换成日常说法。
-深浅两套配色和字体重做；覆盖安装保留已导入的模型和做好的音频。</content>
+    <title>书声 v2.0.1</title>
+    <id>https://github.com/zjh1934/tingben/releases/tag/v2.0.1</id>
+    <link rel="alternate" type="text/html" href="https://github.com/zjh1934/tingben/releases/tag/v2.0.1"/>
+    <link rel="enclosure" type="application/vnd.android.package-archive" length="19385610" href="https://cdn.jsdelivr.net/gh/zjh1934/ting-ben-apk@main/shusheng-v2.0.1.apk"/>
+    <updated>2026-12-26T15:14:29Z</updated>
+    <summary>书声 v2.0.1 · 安装包 shusheng-v2.0.1.apk · 19385610 字节。</summary>
+    <content type="text">换了音色后，再合成同一段文字不会再提示「刚合成过」、放旧声音。
+日志里记下每次合成用的是哪套音色，方便查「改了不管用」这类问题。</content>
   </entry>
 </feed>
